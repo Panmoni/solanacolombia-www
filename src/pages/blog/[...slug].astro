@@ -62,13 +62,13 @@ if (isList) {
   <Layout title="Blog" description="Crónica de la comunidad Solana Colombia: guías, retos y anuncios.">
     <section class="wrap grid">
       <div class="label">Blog</div>
-      <div class="body">
+      <div class="body wide">
         <h1>Blog</h1>
         <ul class="list">
           {items.map((it) => (
             <li>
               <a href={it.href}>
-                {it.image && <img src={it.image.src} alt={it.image.alt} loading="lazy" decoding="async" width="800" height="600" />}
+                {it.image ? <img src={it.image.src} alt={it.image.alt} loading="lazy" decoding="async" width="1920" height="1080" /> : <div class="ph" aria-hidden="true">{it.title}</div>}
                 <span class="meta">{it.category} · <time datetime={it.date.toISOString()}>{fmt(it.date)}</time></span>
                 <h2>{it.title}</h2>
                 <p>{it.snippet}</p>
@@ -94,7 +94,7 @@ if (isList) {
       <div class="body">
         <h1>{post.data.title}</h1>
         <p class="meta">{post.data.author} · <time datetime={post.data.publishDate.toISOString()}>{fmt(post.data.publishDate)}</time></p>
-        <img class="hero" src={post.data.image.src} alt={post.data.image.alt} width="1280" height="800" />
+        <img class="hero" src={post.data.image.src} alt={post.data.image.alt} width="1920" height="1080" />
         <div class="prose">{Content && <Content />}</div>
         <p class="back"><a href="/blog">← Volver al blog</a></p>
       </div>
@@ -114,11 +114,14 @@ if (isList) {
 
   .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
   .list a { color: inherit; text-decoration: none; display: block; }
-  .list img { aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 12px; }
+  .list img { aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; }
+  .list .ph { aspect-ratio: 16 / 9; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   .list .meta { display: block; margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
   .list h2 { font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; }
   .list p { margin: 0; color: var(--muted); font-size: 15px; }
   .list a:hover h2 { color: var(--accent); }
+  .body.wide { grid-column: 1 / -1; }
+  .grid:has(.wide) .label { grid-column: 1 / -1; padding-top: 0; margin-bottom: 10px; }
 
   .pager { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; font-size: 14px; }
   .pager a, .back a { color: var(--accent); }

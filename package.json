@@ -20,14 +20,14 @@
   },
   "lint-staged": {
     "*.{js,ts}": [
-      "biome format --write",
-      "biome check --write"
+      "biome format --write --no-errors-on-unmatched",
+      "biome check --write --no-errors-on-unmatched"
     ],
     "*.astro": [
-      "biome check --write"
+      "biome check --write --no-errors-on-unmatched"
     ],
     "*.{json,jsonc,css}": [
-      "biome format --write"
+      "biome format --write --no-errors-on-unmatched"
     ]
   },
   "packageManager": "pnpm@11.28.11",
