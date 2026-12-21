@@ -1,4 +1,7 @@
 name = "solanacolombia-www"
+# Panmoni Cloudflare account (me@georgedonnelly.com). Pinned so a login with access
+# to other accounts can never deploy this site there.
+account_id = "ff39df988463cd9f50fd45698bf71925"
 # src/worker.ts wraps Astro's handler and adds the reputation bot's Cron Trigger.
 main = "./src/worker.ts"
 compatibility_date = "2026-11-18"
