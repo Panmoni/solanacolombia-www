@@ -35,7 +35,7 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/cloudflare": "^14.4.11",
     "@cloudflare/workers-types": "^5.20261120.1",
     "@scure/base": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
@@ -49,6 +49,6 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
     "ultracite": "~8.3.1",
-    "wrangler": "^4.165.0"
+    "wrangler": "^4.177.0"
   }
 }
